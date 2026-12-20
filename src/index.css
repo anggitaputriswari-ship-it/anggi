@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #EBEDF5;
+    background-image:
+      /* Soft pearlescent iridescent ambient glow beneath the frosted glass */
+      radial-gradient(ellipse 52% 45% at 14% 12%, rgba(167, 199, 255, 0.52) 0px, transparent 62%),
+      radial-gradient(ellipse 46% 42% at 88% 14%, rgba(203, 184, 255, 0.48) 0px, transparent 60%),
+      radial-gradient(ellipse 48% 42% at 78% 82%, rgba(168, 240, 224, 0.44) 0px, transparent 62%),
+      radial-gradient(ellipse 44% 40% at 18% 86%, rgba(255, 206, 232, 0.42) 0px, transparent 60%),
+      radial-gradient(ellipse 35% 32% at 50% 48%, rgba(255, 255, 255, 0.72) 0px, transparent 65%),
+      /* Subtle architectural studio grid lines */
+      linear-gradient(to right, rgba(110, 122, 160, 0.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(110, 122, 160, 0.065) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      36px 36px,
+      36px 36px;
+    background-attachment: fixed;
+    color: #141824;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  input, select, textarea, button {
+    font-family: inherit;
+  }
+}
+
+/* =========================================================
+   Pearlescent Acrylic Glassmorphism System (Reference Style)
+   ========================================================= */
+
+/* Main outer floating glass pane shell */
+@utility glass-shell {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.50) 0%,
+    rgba(241, 244, 252, 0.34) 48%,
+    rgba(232, 236, 248, 0.40) 100%
+  );
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 24px 60px -22px rgba(42, 50, 88, 0.22),
+    0 6px 20px -8px rgba(79, 70, 229, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 1px 0 0 rgba(255, 255, 255, 0.68),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* Translucent frosted glass panel for cards & sections */
+.glass-panel {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.54) 0%,
+    rgba(244, 246, 254, 0.34) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 14px 32px -18px rgba(36, 44, 82, 0.18),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* Stronger frosted surface for modals & sticky overlays */
+.glass-panel-strong {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(242, 245, 253, 0.62) 100%
+  );
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 22px 50px -18px rgba(30, 38, 72, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+}
+
+/* Frosted acrylic input / select / pill button */
+.glass-input {
+  background: rgba(255, 255, 255, 0.60);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow:
+    inset 0 1px 2px rgba(40, 48, 84, 0.06),
+    0 2px 8px -4px rgba(40, 48, 84, 0.12);
+  color: #141824;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.glass-input::placeholder {
+  color: #6B738C;
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(91, 80, 246, 0.65);
+  box-shadow:
+    0 0 0 3px rgba(91, 80, 246, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  outline: none;
+}
+
+/* Electric indigo-violet pill active highlight */
+.glass-pill-active {
+  background: linear-gradient(135deg, #6E60FF 0%, #4F46E5 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 8px 20px -6px rgba(91, 80, 246, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+}
+
+/* Holographic iridescent KPI cards (like reference Personal / Marketing / Ops cards) */
+.holo-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 16px 34px -18px rgba(45, 52, 98, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 1px 0 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.holo-card::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.46) 36%,
+    rgba(255, 255, 255, 0.12) 44%,
+    transparent 52%,
+    rgba(255, 255, 255, 0.34) 64%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.holo-violet {
+  background: linear-gradient(
+    130deg,
+    rgba(214, 224, 255, 0.82) 0%,
+    rgba(195, 178, 255, 0.78) 38%,
+    rgba(170, 232, 255, 0.74) 72%,
+    rgba(255, 210, 234, 0.76) 100%
+  );
+}
+
+.holo-emerald {
+  background: linear-gradient(
+    130deg,
+    rgba(186, 248, 228, 0.82) 0%,
+    rgba(168, 232, 252, 0.78) 38%,
+    rgba(216, 206, 255, 0.72) 74%,
+    rgba(248, 252, 228, 0.78) 100%
+  );
+}
+
+.holo-blue {
+  background: linear-gradient(
+    130deg,
+    rgba(182, 226, 255, 0.84) 0%,
+    rgba(192, 198, 255, 0.80) 42%,
+    rgba(232, 214, 255, 0.74) 74%,
+    rgba(255, 226, 220, 0.74) 100%
+  );
+}
+
+.holo-amber {
+  background: linear-gradient(
+    130deg,
+    rgba(255, 235, 196, 0.84) 0%,
+    rgba(255, 214, 228, 0.78) 40%,
+    rgba(206, 222, 255, 0.76) 74%,
+    rgba(194, 246, 238, 0.76) 100%
+  );
+}
+
+.holo-rose {
+  background: linear-gradient(
+    130deg,
+    rgba(255, 208, 224, 0.84) 0%,
+    rgba(222, 204, 255, 0.78) 42%,
+    rgba(190, 230, 255, 0.76) 76%,
+    rgba(255, 234, 214, 0.74) 100%
+  );
+}
+
+/* Signature prismatic glowing dark card (like bottom-right Metal card in reference) */
+.prismatic-dark-card {
+  position: relative;
+  border-radius: 26px;
+  padding: 2.5px;
+  background: linear-gradient(
+    135deg,
+    #78F0FF 0%,
+    #9C8CFF 30%,
+    #FF9AD5 56%,
+    #FFFFFF 76%,
+    #63E6FF 100%
+  );
+  box-shadow:
+    0 20px 44px -16px rgba(98, 92, 246, 0.42),
+    0 0 28px -8px rgba(120, 240, 255, 0.50);
+}
+
+.prismatic-dark-inner {
+  border-radius: 23.5px;
+  background: linear-gradient(155deg, #2C3147 0%, #1B1F30 58%, #25283E 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================
+   Soft Tactile Icon & Button Click Animations
+   ========================================================= */
+@keyframes soft-icon-pop {
+  0% {
+    transform: scale(0.86);
+  }
+  52% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@utility soft-icon-pop {
+  animation: soft-icon-pop 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility soft-tap {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 240ms ease,
+    opacity 180ms ease;
+}
+
+.soft-tap:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+button svg,
+a svg {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+
+button:active:not(:disabled) svg,
+a:active svg {
+  transform: scale(0.86);
+}
+
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #thermal-receipt-print-area,
+  #thermal-receipt-print-area * {
+    visibility: visible !important;
+  }
+
+  #thermal-receipt-print-area {
+    position: fixed !important;
+    inset: 0 auto auto 0 !important;
+    width: 72mm !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

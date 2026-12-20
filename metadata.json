@@ -1,0 +1,6 @@
+{
+  "name": "JUSKU — Kasir & Keuangan",
+  "description": "Aplikasi web kasir, konsinyasi warung, budgeting bahan baku, arus kas, generator kartu member, dan sinkronisasi Google Sheets untuk bisnis minuman JUSKU.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
